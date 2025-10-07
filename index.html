@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            To DO List
+        </title>
+        <style>
+            body{
+                font-family:  Arial;
+                max-width: 600px;
+                margin: 20px;
+                padding: 20px;
+            }
+            h1 {
+                color: #333;
+            }
+            form{
+                margin: 20px 0 ;
+            }
+            input[type="text"]{
+                padding: 10px; 
+            width: 70%;
+
+            }
+            button{
+                padding: 10px 20px; 
+                background: #28a745; 
+                color: white; 
+                border: none; 
+                cursor: pointer;
+            }
+             ul{
+                list-style: none;
+                padding:  0;
+             }
+              li{
+                background: #f8f9fa;
+                margin: 10px 0; 
+                padding: 15px; 
+                border-radius: 5px; 
+                display: flex; 
+                justify-content: space-between;
+              }
+              .delete_btn{
+                background: #dc3545; 
+            color: white; 
+            border: none; 
+            padding: 5px 15px; 
+            cursor: pointer; 
+            border-radius: 3px;
+              }
+            .empty{
+                color: #999; 
+                font-style: italic;
+            }   
+        </style>
+    </head>
+    <body>
+        <h1> TO DO LISt </h1>
+        <form method="POST" action="{{url_for('add_task')}}">
+            <input type="text" name="task" placeholder="Enetr new task" required>
+            <button type="submit"> Add Task</button>
+        </form>
+        {% if tasks %}
+<ul>
+    {% for task in tasks %}
+    <li>
+        <span>{{ task }}</span>
+        <form method="POST" action="{{ url_for('delete_task', index=loop.index0) }}">
+            <button type="submit" class="delete_btn">Delete</button>
+        </form>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p class="empty">NO task yet. Add one above!</p>
+{% endif %}
+
+    </body>
+</html>
